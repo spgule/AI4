@@ -1,0 +1,381 @@
+/* Twitter Auto Comment Pro Premium - Content Styles */
+
+/* Premium Notification Overlay */
+.tac-premium-notification {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    position: fixed !important;
+    top: 80px !important;
+    right: 20px !important;
+    z-index: 999999 !important;
+    padding: 16px 24px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    max-width: 400px !important;
+    animation: tacSlideInUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    pointer-events: none !important;
+}
+
+.tac-premium-notification.success {
+    background: linear-gradient(135deg, rgba(0, 200, 83, 0.9) 0%, rgba(0, 150, 136, 0.9) 100%) !important;
+}
+
+.tac-premium-notification.error {
+    background: linear-gradient(135deg, rgba(244, 67, 54, 0.9) 0%, rgba(198, 40, 40, 0.9) 100%) !important;
+}
+
+.tac-premium-notification.warning {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.9) 0%, rgba(255, 152, 0, 0.9) 100%) !important;
+}
+
+.tac-premium-notification.info {
+    background: linear-gradient(135deg, rgba(33, 150, 243, 0.9) 0%, rgba(3, 169, 244, 0.9) 100%) !important;
+}
+
+.tac-premium-notification.premium {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%) !important;
+    border: 2px solid rgba(255, 215, 0, 0.3) !important;
+}
+
+.tac-notification-icon {
+    font-size: 20px !important;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)) !important;
+}
+
+.tac-notification-content {
+    flex: 1 !important;
+}
+
+.tac-notification-title {
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    margin-bottom: 4px !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2) !important;
+}
+
+.tac-notification-message {
+    font-size: 13px !important;
+    opacity: 0.9 !important;
+}
+
+/* Premium Status Overlay */
+#tac-premium-overlay {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    z-index: 999998 !important;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%) !important;
+    color: white !important;
+    padding: 12px 20px !important;
+    border-radius: 15px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+    animation: tacSlideInUp 0.5s ease !important;
+    pointer-events: none !important;
+}
+
+.tac-premium-status {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.tac-premium-icon {
+    font-size: 18px !important;
+    color: #FFD700 !important;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)) !important;
+}
+
+.tac-premium-stats {
+    display: flex !important;
+    gap: 12px !important;
+}
+
+.tac-stat {
+    padding: 4px 8px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    backdrop-filter: blur(5px) !important;
+}
+
+/* Animations */
+@keyframes tacSlideInUp {
+    from {
+        transform: translateY(100%) !important;
+        opacity: 0 !important;
+    }
+    to {
+        transform: translateY(0) !important;
+        opacity: 1 !important;
+    }
+}
+
+@keyframes tacSlideOutDown {
+    from {
+        transform: translateY(0) !important;
+        opacity: 1 !important;
+    }
+    to {
+        transform: translateY(100%) !important;
+        opacity: 0 !important;
+    }
+}
+
+@keyframes tacFadeIn {
+    from { opacity: 0 !important; }
+    to { opacity: 1 !important; }
+}
+
+@keyframes tacFadeOut {
+    from { opacity: 1 !important; }
+    to { opacity: 0 !important; }
+}
+
+@keyframes tacPulse {
+    0% { opacity: 1 !important; }
+    50% { opacity: 0.5 !important; }
+    100% { opacity: 1 !important; }
+}
+
+@keyframes tacShake {
+    0%, 100% { transform: translateX(0) !important; }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-2px) !important; }
+    20%, 40%, 60%, 80% { transform: translateX(2px) !important; }
+}
+
+/* Premium Loading Spinner */
+.tac-loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #667eea;
+    animation: tacSpin 1s ease-in-out infinite;
+}
+
+@keyframes tacSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Premium Tooltip */
+.tac-tooltip {
+    position: absolute !important;
+    background: rgba(26, 26, 26, 0.95) !important;
+    color: white !important;
+    padding: 8px 12px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px) !important;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3) !important;
+    z-index: 999999 !important;
+    animation: tacFadeIn 0.2s ease !important;
+    pointer-events: none !important;
+    max-width: 200px !important;
+}
+
+/* Premium Highlight Effect */
+.tac-highlight {
+    animation: tacHighlightPulse 2s ease !important;
+}
+
+@keyframes tacHighlightPulse {
+    0% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7) !important; }
+    70% { box-shadow: 0 0 0 10px rgba(102, 126, 234, 0) !important; }
+    100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0) !important; }
+}
+
+/* Premium Progress Bar */
+.tac-progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.tac-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+/* Premium Button Styles (for injected buttons if needed) */
+.tac-premium-button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 10px 16px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    font-family: 'Inter', sans-serif !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+.tac-premium-button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4) !important;
+}
+
+.tac-premium-button i {
+    font-size: 14px !important;
+}
+
+/* Premium Input Styles (for injected inputs if needed) */
+.tac-premium-input {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    color: white !important;
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+    font-family: 'Inter', sans-serif !important;
+    transition: all 0.3s ease !important;
+}
+
+.tac-premium-input:focus {
+    outline: none !important;
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2) !important;
+}
+
+/* Premium Select Styles */
+.tac-premium-select {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    color: white !important;
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+    font-family: 'Inter', sans-serif !important;
+    appearance: none !important;
+    cursor: pointer !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 10px center !important;
+    background-size: 16px !important;
+}
+
+/* Premium Card Styles */
+.tac-premium-card {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    backdrop-filter: blur(10px) !important;
+    margin-bottom: 12px !important;
+}
+
+/* Premium Badge */
+.tac-premium-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #667eea;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Premium Divider */
+.tac-premium-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    margin: 16px 0;
+}
+
+/* Responsive adjustments for Twitter */
+@media (max-width: 1265px) {
+    #tac-premium-overlay {
+        bottom: 70px !important;
+        right: 10px !important;
+        font-size: 12px !important;
+        padding: 10px 16px !important;
+    }
+    
+    .tac-premium-stats {
+        gap: 8px !important;
+    }
+    
+    .tac-stat {
+        font-size: 11px !important;
+        padding: 3px 6px !important;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .tac-premium-notification {
+        background: rgba(26, 26, 26, 0.95) !important;
+        border-color: rgba(255, 255, 255, 0.15) !important;
+    }
+    
+    #tac-premium-overlay {
+        background: rgba(26, 26, 26, 0.9) !important;
+        border-color: rgba(255, 255, 255, 0.15) !important;
+    }
+}
+
+/* Twitter/X specific adjustments to avoid conflicts */
+div[data-testid="tweet"] ~ #tac-premium-overlay,
+article[data-testid="tweet"] ~ #tac-premium-overlay {
+    z-index: 999998 !important;
+}
+
+/* Ensure notifications appear above Twitter modals */
+div[role="dialog"] ~ .tac-premium-notification,
+div[data-testid="modalOverlay"] ~ .tac-premium-notification {
+    z-index: 1000000 !important;
+}
+
+/* Smooth transitions */
+.tac-premium-notification,
+#tac-premium-overlay,
+.tac-tooltip {
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+/* Performance optimizations */
+.tac-premium-notification *,
+#tac-premium-overlay * {
+    pointer-events: none !important;
+    user-select: none !important;
+}
+
+/* Print styles (hide everything when printing) */
+@media print {
+    .tac-premium-notification,
+    #tac-premium-overlay,
+    .tac-tooltip {
+        display: none !important;
+    }
+}

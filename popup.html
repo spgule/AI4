@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Auto Comment Pro Premium</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Premium Header -->
+        <div class="premium-header">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <div class="logo-text">
+                        <h1>INFO-FI PRO</h1>
+                        <p class="subtitle">Premium AI Assistant</p>
+                    </div>
+                </div>
+                <div class="status-indicator" id="statusIndicator">
+                    <div class="status-dot"></div>
+                    <span class="status-text">ACTIVE</span>
+                </div>
+            </div>
+            
+            <div class="header-stats">
+                <div class="stat-card">
+                    <i class="fas fa-comment"></i>
+                    <div class="stat-content">
+                        <div class="stat-number" id="replyCount">0</div>
+                        <div class="stat-label">Replies</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-heart"></i>
+                    <div class="stat-content">
+                        <div class="stat-number" id="likeCount">0</div>
+                        <div class="stat-label">Likes</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bolt"></i>
+                    <div class="stat-content">
+                        <div class="stat-number" id="avgTime">0.0s</div>
+                        <div class="stat-label">Avg Time</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="stat-content">
+                        <div class="stat-number" id="successRate">100%</div>
+                        <div class="stat-label">Success</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- API Configuration -->
+            <div class="section premium-section">
+                <div class="section-header">
+                    <i class="fas fa-key"></i>
+                    <h2>API Configuration</h2>
+                </div>
+                <div class="form-group">
+                    <label for="apiKey">
+                        <i class="fas fa-fingerprint"></i> Groq API Key
+                    </label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-key input-icon"></i>
+                        <input type="password" id="apiKey" placeholder="gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" 
+                               class="premium-input">
+                        <button id="toggleApiKey" class="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="hint">
+                        <i class="fas fa-info-circle"></i> Get free API key from 
+                        <a href="https://console.groq.com/keys" target="_blank">Groq Cloud</a>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modelSelect">
+                        <i class="fas fa-brain"></i> AI Model
+                    </label>
+                    <div class="select-wrapper">
+                        <i class="fas fa-microchip select-icon"></i>
+                        <select id="modelSelect" class="premium-select">
+                            <option value="llama-3.1-8b-instant">Llama 3.1 8B (Fastest)</option>
+                            <option value="llama-3.1-70b-versatile">Llama 3.1 70B (Smartest)</option>
+                            <option value="mixtral-8x7b-32768">Mixtral 8x7B (Multilingual)</option>
+                            <option value="gemma2-9b-it">Gemma 2 9B (Efficient)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="testApi" class="premium-btn secondary">
+                    <i class="fas fa-bolt"></i> Test API Connection
+                </button>
+            </div>
+
+            <!-- Auto-Reply Settings -->
+            <div class="section premium-section">
+                <div class="section-header">
+                    <i class="fas fa-reply"></i>
+                    <h2>Auto-Reply Settings</h2>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-item">
+                        <div class="toggle-label">
+                            <i class="fas fa-robot"></i>
+                            <span>Enable Auto-Reply</span>
+                        </div>
+                        <label class="toggle-switch premium">
+                            <input type="checkbox" id="autoReply" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-item">
+                        <div class="toggle-label">
+                            <i class="fas fa-magic"></i>
+                            <span>Auto-Insert Response</span>
+                        </div>
+                        <label class="toggle-switch premium">
+                            <input type="checkbox" id="autoInsert" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-item">
+                        <div class="toggle-label">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Auto-Submit Reply</span>
+                            <span class="badge warning">Careful!</span>
+                        </div>
+                        <label class="toggle-switch premium danger">
+                            <input type="checkbox" id="autoSubmit">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-item">
+                        <div class="toggle-label">
+                            <i class="fas fa-link"></i>
+                            <span>One Response Per Link</span>
+                        </div>
+                        <label class="toggle-switch premium">
+                            <input type="checkbox" id="oneResponsePerLink" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="responseLength">
+                        <i class="fas fa-text-width"></i> Response Length
+                    </label>
+                    <div class="range-slider-container">
+                        <input type="range" id="responseLength" min="5" max="15" value="8" class="premium-range">
+                        <div class="range-values">
+                            <span>5 words</span>
+                            <span id="currentLength">8 words</span>
+                            <span>15 words</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-clock"></i> Submit Delay (Seconds)
+                    </label>
+                    <div class="range-inputs">
+                        <div class="range-input">
+                            <span>Min:</span>
+                            <input type="number" id="submitDelayMin" min="1" max="60" value="1" class="premium-input-small">
+                        </div>
+                        <div class="range-input">
+                            <span>Max:</span>
+                            <input type="number" id="submitDelayMax" min="1" max="60" value="10" class="premium-input-small">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auto-Like Settings -->
+            <div class="section premium-section">
+                <div class="section-header">
+                    <i class="fas fa-heart"></i>
+                    <h2>Auto-Like Settings</h2>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-item">
+                        <div class="toggle-label">
+                            <i class="fas fa-heart"></i>
+                            <span>Enable Auto-Like</span>
+                        </div>
+                        <label class="toggle-switch premium">
+                            <input type="checkbox" id="autoLike">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-item">
+                        <div class="toggle-label">
+                            <i class="fas fa-bolt"></i>
+                            <span>Like Only Commented Tweets</span>
+                            <span class="badge info">Recommended</span>
+                        </div>
+                        <label class="toggle-switch premium">
+                            <input type="checkbox" id="likeOnlyCommentedTweets" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-item">
+                        <div class="toggle-label">
+                            <i class="fas fa-fire"></i>
+                            <span>Like All Visible Tweets</span>
+                        </div>
+                        <label class="toggle-switch premium">
+                            <input type="checkbox" id="likeAllVisible">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-clock"></i> Like Delay (Seconds)
+                    </label>
+                    <div class="range-inputs">
+                        <div class="range-input">
+                            <span>Min:</span>
+                            <input type="number" id="likeDelayMin" min="1" max="60" value="1" class="premium-input-small">
+                        </div>
+                        <div class="range-input">
+                            <span>Max:</span>
+                            <input type="number" id="likeDelayMax" min="1" max="60" value="10" class="premium-input-small">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="maxLikesPerDay">
+                        <i class="fas fa-shield-alt"></i> Max Likes Per Day
+                    </label>
+                    <input type="number" id="maxLikesPerDay" min="1" max="1000" value="100" class="premium-input">
+                </div>
+            </div>
+
+            <!-- Safety & Filtering -->
+            <div class="section premium-section">
+                <div class="section-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h2>Safety & Filtering</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label for="maxResponsesPerDay">
+                        <i class="fas fa-chart-bar"></i> Max Replies Per Day
+                    </label>
+                    <input type="number" id="maxResponsesPerDay" min="1" max="1000" value="50" class="premium-input">
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-item">
+                        <div class="toggle-label">
+                            <i class="fas fa-retweet"></i>
+                            <span>Skip Retweets</span>
+                        </div>
+                        <label class="toggle-switch premium">
+                            <input type="checkbox" id="skipRetweets" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-item">
+                        <div class="toggle-label">
+                            <i class="fas fa-quote-right"></i>
+                            <span>Skip Quote Tweets</span>
+                        </div>
+                        <label class="toggle-switch premium">
+                            <input type="checkbox" id="skipQuotes" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-item">
+                        <div class="toggle-label">
+                            <i class="fas fa-reply"></i>
+                            <span>Skip Reply Tweets</span>
+                        </div>
+                        <label class="toggle-switch premium">
+                            <input type="checkbox" id="skipReplies">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="requireKeywords">
+                        <i class="fas fa-search"></i> Required Keywords (comma separated)
+                    </label>
+                    <input type="text" id="requireKeywords" placeholder="ai, crypto, tech" class="premium-input">
+                </div>
+                
+                <div class="form-group">
+                    <label for="excludeKeywords">
+                        <i class="fas fa-ban"></i> Excluded Keywords (comma separated)
+                    </label>
+                    <input type="text" id="excludeKeywords" placeholder="politics, nsfw, spam" class="premium-input">
+                </div>
+            </div>
+
+            <!-- Advanced Settings -->
+            <div class="section premium-section">
+                <div class="section-header">
+                    <i class="fas fa-cogs"></i>
+                    <h2>Advanced Settings</h2>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-item">
+                        <div class="toggle-label">
+                            <i class="fas fa-user"></i>
+                            <span>Humanize Timing</span>
+                        </div>
+                        <label class="toggle-switch premium">
+                            <input type="checkbox" id="humanizeTiming" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-item">
+                        <div class="toggle-label">
+                            <i class="fas fa-random"></i>
+                            <span>Randomize Delays</span>
+                        </div>
+                        <label class="toggle-switch premium">
+                            <input type="checkbox" id="randomizeDelays" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-item">
+                        <div class="toggle-label">
+                            <i class="fas fa-mouse-pointer"></i>
+                            <span>Simulate Human Behavior</span>
+                        </div>
+                        <label class="toggle-switch premium">
+                            <input type="checkbox" id="simulateHumanBehavior" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="temperature">
+                        <i class="fas fa-thermometer-half"></i> AI Temperature (0.1-1.0)
+                    </label>
+                    <div class="range-slider-container">
+                        <input type="range" id="temperature" min="0.1" max="1.0" step="0.1" value="0.7" class="premium-range">
+                        <div class="range-values">
+                            <span>0.1</span>
+                            <span id="currentTemperature">0.7</span>
+                            <span>1.0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="maxTokens">
+                        <i class="fas fa-ruler"></i> Max Tokens per Response
+                    </label>
+                    <input type="number" id="maxTokens" min="10" max="200" value="50" class="premium-input">
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="section premium-section">
+                <div class="section-header">
+                    <i class="fas fa-bolt"></i>
+                    <h2>Quick Actions</h2>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="forceCheck" class="premium-btn secondary">
+                        <i class="fas fa-search"></i> Check Current Tweet
+                    </button>
+                    
+                    <button id="likeCurrent" class="premium-btn secondary">
+                        <i class="fas fa-heart"></i> Like Current
+                    </button>
+                    
+                    <button id="testInsertion" class="premium-btn secondary">
+                        <i class="fas fa-vial"></i> Test Insertion
+                    </button>
+                    
+                    <button id="pauseResume" class="premium-btn primary">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="viewHistory" class="premium-btn ghost">
+                        <i class="fas fa-history"></i> View History
+                    </button>
+                    
+                    <button id="exportData" class="premium-btn ghost">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                    
+                    <button id="clearHistory" class="premium-btn danger">
+                        <i class="fas fa-trash"></i> Clear History
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="premium-footer">
+            <div class="api-status">
+                <span class="api-dot"></span>
+                <span id="apiStatusText">API: Disconnected</span>
+            </div>
+            <div class="footer-info">
+                <span class="version">v2.0.0</span>
+                <span class="creator">by @cryptogule</span>
+            </div>
+            <button id="saveSettings" class="premium-btn success">
+                <i class="fas fa-save"></i> Save All Settings
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
